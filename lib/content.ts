@@ -11,7 +11,7 @@ export const profile = {
     'Hi, I am Peculiar. I build backend applications and APIs with a focus on system design, reliable data handling, and the engineering decisions that make software maintainable.',
   email: 'faremipeculiar@gmail.com',
   github: 'https://github.com/Peculiar-Faremi',
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/peculiar-faremi-482b71258',
   cvUrl: '/peculiar-faremi-cv.pdf',
   targetRoles: ['Backend Developer', 'Python Developer', 'Software Engineer'],
   availability: 'Open to on-site, hybrid and remote roles',
