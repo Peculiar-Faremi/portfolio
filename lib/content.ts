@@ -209,8 +209,8 @@ if not application:
       { text: 'Passwords are hashed with bcrypt and a per-password salt; Pydantic validates email format on registration.' },
       { text: 'Login returns a short-lived access token and a longer-lived refresh token, each with an explicit type claim.' },
       { text: 'verify_access_token rejects refresh tokens and vice versa, so a refresh token cannot be used as a bearer token.' },
-      { text: 'Listing and company routes: 5 requests per user per 60 seconds.' },
-      { text: 'Login: 5 attempts per IP per 60 seconds, and 5 failed attempts per email triggers a 5 minute lockout.' },
+      { text: 'Listing and company routes: Reads allow 60 requests per user per 60 seconds, and writes (create, update, delete) allow 30. Signup and login are limited per IP address.'},
+      { text: 'Login and Signup: 5 attempts per IP per 60 seconds, and 5 failed attempts per email triggers a 5 minute lockout.' },
       { text: 'Refresh tokens are not rotated or revocable yet; rotation with a Redis denylist is the next step.', status: 'proposed' },
     ],
     reasoning:
@@ -253,7 +253,7 @@ def clear_redis():
 export const lifecycle = [
   { step: 'Request', detail: 'Client sends JSON with a Bearer token.' },
   { step: 'Authenticate', detail: 'OAuth2PasswordBearer extracts the token; get_current_user decodes it, checks type=access and loads the user.' },
-  { step: 'Rate limit', detail: 'Redis INCR on rate_limit:user:{id}; over 5 in 60 seconds returns 429.' },
+  { step: 'Rate limit', detail: 'Redis INCR on rate_limit:user:{id}; over 60 in 60 seconds returns 429.' },
   { step: 'Validate', detail: 'Pydantic schemas and Query constraints reject bad input with 422.' },
   { step: 'Cache', detail: 'Read routes check Redis first and return on a hit. Write routes clear the user’s keys.' },
   { step: 'Business logic', detail: 'Service functions apply rules, such as scoping every query to user_id.' },
